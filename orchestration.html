@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>三個 AI 怎麼協作</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;background:#f6f7fb;color:#17202b}
+.wrap{max-width:720px;margin:auto;padding:16px 16px 48px}h1{font-size:28px;margin:8px 0}h2{font-size:19px;margin:22px 0 10px}
+.sub{color:#5b6b7d;line-height:1.6}.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+label{display:block;font-weight:600;margin:12px 0 6px}input,textarea,select{width:100%;padding:12px;border:1px solid #cfd8e3;border-radius:10px;font-size:16px;background:#fff}
+button{background:#2456e6;color:#fff;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;width:100%;margin-top:14px;cursor:pointer}
+button.ghost{background:#e8edf7;color:#2456e6}button.small{width:auto;padding:8px 12px;font-size:14px;margin:4px 4px 0 0}
+.row{display:flex;gap:10px}.row>*{flex:1}.tag{display:inline-block;background:#eef2ff;color:#2456e6;border-radius:999px;padding:4px 10px;font-size:13px;margin:2px}
+.meter{height:18px;background:#e5e9f0;border-radius:999px;overflow:hidden}.meter>i{display:block;height:100%;background:linear-gradient(90deg,#2eaf5f,#f5b301,#e33);transition:.4s}
+.big{font-size:40px;font-weight:800}.item{border-top:1px solid #edf0f5;padding:12px 0}.muted{color:#6b7a8d;font-size:14px;line-height:1.6}
+.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid #edf0f5}.check input{width:22px;height:22px;flex:none}
+a{color:#2456e6}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #e6ebf2;padding:9px 6px;text-align:left;vertical-align:top}
+.hero{border-radius:20px;padding:22px;color:#fff}.hero .sub{color:rgba(255,255,255,.9)}
+pre{white-space:pre-wrap;background:#101826;color:#d7e3ff;padding:14px;border-radius:12px;overflow:auto;font-size:13px;line-height:1.6}
+.step{display:flex;gap:12px}.num{flex:none;width:34px;height:34px;border-radius:50%;background:#2456e6;color:#fff;display:grid;place-items:center;font-weight:800}
+</style></head>
+<body><div class="wrap"><div class="hero" style="background:linear-gradient(135deg,#334155,#0f172a)"><h1>🤖 三個 AI 怎麼協作</h1><p class='sub'>協調者研究 → 同一份 brief 呼叫三個 AI → 交叉評選 → 實作 → gitflow 發布。</p></div>
+<div class="card"><h2>實際指揮方法（2026/12/12 執行紀錄）</h2>
+<div class="step"><div class="num">1</div><div><b>協調者先做趨勢研究</b><p class="muted">Muse（協調者）搜尋 Threads/Facebook 社群、Dcard 與新聞/市場資料，整理同一份 brief：熱門證據、稀缺理由、限制（純前端靜態網站、手機優先、繁體中文、無後端、無 API key、資料存 localStorage）。</p></div></div>
+<div class="step"><div class="num">2</div><div><b>同一份 brief，非互動呼叫三個 AI</b>
+<pre>Claude Code: claude -p "&lt;brief&gt; 你是 Claude，負責防詐 App 設計主導。"
+Codex CLI: codex exec --skip-git-repo-check --sandbox read-only "&lt;brief&gt; 你是 Codex，負責毛孩 App 設計主導。"
+Antigravity: agy -p "&lt;brief&gt; 你是 Antigravity，負責分購 App 設計主導。"</pre>
+<p class="muted">要求回傳結構固定：(a) 三個方向各自 MVP 核心功能 3 項 (b) 最推薦哪個及理由 (c) 一個新穎差異化點子。300 字內、不寫程式碼，先收斂方向再實作，避免三個 AI 各做各的。</p></div></div>
+<div class="step"><div class="num">3</div><div><b>三者實際回覆（摘要）</b>
+<p>Claude：推薦防詐，提出「冷靜鎖」——高風險啟用 24 小時倒數＋傳給家人確認，打斷詐團緊迫感。</p>
+<p>Codex：推薦毛孩交接，提出「毛孩使用說明書」——預寫拒吃/躲藏/嘔吐等情境指引，保姆不用猜。</p>
+<p>Antigravity：推薦小家庭分購，提出「食量防浪費拆單」——依效期與消耗量試算過期前吃得完的最佳份數。</p>
+<p class="muted">有趣的是三者各推自己主導的方向，代表三個方向都有人背書；協調者因此三個都做，讓使用者挑，而不是替使用者決定。</p></div></div>
+<div class="step"><div class="num">4</div><div><b>協調者收斂與實作</b><p class="muted">評選標準：痛點證據強度、純前端可演示程度、手機使用情境、與上次「手搖 Wrapped」不重複。協調者依三者設計實作三個單檔 Web App，把各自差異化點子做進功能（冷靜鎖／情境說明書／防浪費試算），並在 README 記錄分工。</p></div></div>
+<div class="step"><div class="num">5</div><div><b>Gitflow 與發布驗證</b>
+<pre>main（穩定版，GitHub Pages 發布）
+└─ develop（整合）
+└─ feature/mvp（主要功能）
+feature/mvp → merge develop → merge main → push 全部遠端分支
+→ 啟用 Pages（main / root）→ curl 驗證 HTTP 200 與標題</pre>
+<p class="muted">每個專案獨立 repo，外加本 Hub 總覽 repo；四個 repo 都保留 main/develop/feature 分支在遠端。</p></div></div></div>
+<div class="card"><h2>分工一覽</h2><table><tr><th>專案</th><th>主導設計</th><th>交叉評選</th><th>實作/整合</th></tr>
+<tr><td>防詐冷靜鎖</td><td>Claude</td><td>Codex、Antigravity</td><td>Muse 協調者</td></tr>
+<tr><td>毛孩使用說明書</td><td>Codex</td><td>Claude、Antigravity</td><td>Muse 協調者</td></tr>
+<tr><td>小家庭分購</td><td>Antigravity</td><td>Claude、Codex</td><td>Muse 協調者</td></tr></table>
+<p><a href="index.html">← 回 Hub 首頁挑專案</a></p></div>
+
+<p class="muted">純前端 MVP：資料只存在你的手機瀏覽器（localStorage），不上傳。2026/12 三個 AI 協作專案之一。</p></div>
+<script></script></body></html>
