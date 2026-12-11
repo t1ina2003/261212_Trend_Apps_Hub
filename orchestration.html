@@ -1,46 +1,372 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>三個 AI 怎麼協作</title><style>
-*{box-sizing:border-box}body{margin:0;font-family:-apple-system,'PingFang TC','Microsoft JhengHei',sans-serif;background:#f6f7fb;color:#17202b}
-.wrap{max-width:720px;margin:auto;padding:16px 16px 48px}h1{font-size:28px;margin:8px 0}h2{font-size:19px;margin:22px 0 10px}
-.sub{color:#5b6b7d;line-height:1.6}.card{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 12px rgba(0,0,0,.06)}
-label{display:block;font-weight:600;margin:12px 0 6px}input,textarea,select{width:100%;padding:12px;border:1px solid #cfd8e3;border-radius:10px;font-size:16px;background:#fff}
-button{background:#2456e6;color:#fff;border:0;border-radius:12px;padding:13px 18px;font-size:16px;font-weight:700;width:100%;margin-top:14px;cursor:pointer}
-button.ghost{background:#e8edf7;color:#2456e6}button.small{width:auto;padding:8px 12px;font-size:14px;margin:4px 4px 0 0}
-.row{display:flex;gap:10px}.row>*{flex:1}.tag{display:inline-block;background:#eef2ff;color:#2456e6;border-radius:999px;padding:4px 10px;font-size:13px;margin:2px}
-.meter{height:18px;background:#e5e9f0;border-radius:999px;overflow:hidden}.meter>i{display:block;height:100%;background:linear-gradient(90deg,#2eaf5f,#f5b301,#e33);transition:.4s}
-.big{font-size:40px;font-weight:800}.item{border-top:1px solid #edf0f5;padding:12px 0}.muted{color:#6b7a8d;font-size:14px;line-height:1.6}
-.check{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid #edf0f5}.check input{width:22px;height:22px;flex:none}
-a{color:#2456e6}table{width:100%;border-collapse:collapse;font-size:14px}td,th{border-bottom:1px solid #e6ebf2;padding:9px 6px;text-align:left;vertical-align:top}
-.hero{border-radius:20px;padding:22px;color:#fff}.hero .sub{color:rgba(255,255,255,.9)}
-pre{white-space:pre-wrap;background:#101826;color:#d7e3ff;padding:14px;border-radius:12px;overflow:auto;font-size:13px;line-height:1.6}
-.step{display:flex;gap:12px}.num{flex:none;width:34px;height:34px;border-radius:50%;background:#2456e6;color:#fff;display:grid;place-items:center;font-weight:800}
-</style></head>
-<body><div class="wrap"><div class="hero" style="background:linear-gradient(135deg,#334155,#0f172a)"><h1>🤖 三個 AI 怎麼協作</h1><p class='sub'>協調者研究 → 同一份 brief 呼叫三個 AI → 交叉評選 → 實作 → gitflow 發布。</p></div>
-<div class="card"><h2>實際指揮方法（2026/12/12 執行紀錄）</h2>
-<div class="step"><div class="num">1</div><div><b>協調者先做趨勢研究</b><p class="muted">Muse（協調者）搜尋 Threads/Facebook 社群、Dcard 與新聞/市場資料，整理同一份 brief：熱門證據、稀缺理由、限制（純前端靜態網站、手機優先、繁體中文、無後端、無 API key、資料存 localStorage）。</p></div></div>
-<div class="step"><div class="num">2</div><div><b>同一份 brief，非互動呼叫三個 AI</b>
-<pre>Claude Code: claude -p "&lt;brief&gt; 你是 Claude，負責防詐 App 設計主導。"
-Codex CLI: codex exec --skip-git-repo-check --sandbox read-only "&lt;brief&gt; 你是 Codex，負責毛孩 App 設計主導。"
-Antigravity: agy -p "&lt;brief&gt; 你是 Antigravity，負責分購 App 設計主導。"</pre>
-<p class="muted">要求回傳結構固定：(a) 三個方向各自 MVP 核心功能 3 項 (b) 最推薦哪個及理由 (c) 一個新穎差異化點子。300 字內、不寫程式碼，先收斂方向再實作，避免三個 AI 各做各的。</p></div></div>
-<div class="step"><div class="num">3</div><div><b>三者實際回覆（摘要）</b>
-<p>Claude：推薦防詐，提出「冷靜鎖」——高風險啟用 24 小時倒數＋傳給家人確認，打斷詐團緊迫感。</p>
-<p>Codex：推薦毛孩交接，提出「毛孩使用說明書」——預寫拒吃/躲藏/嘔吐等情境指引，保姆不用猜。</p>
-<p>Antigravity：推薦小家庭分購，提出「食量防浪費拆單」——依效期與消耗量試算過期前吃得完的最佳份數。</p>
-<p class="muted">有趣的是三者各推自己主導的方向，代表三個方向都有人背書；協調者因此三個都做，讓使用者挑，而不是替使用者決定。</p></div></div>
-<div class="step"><div class="num">4</div><div><b>協調者收斂與實作</b><p class="muted">評選標準：痛點證據強度、純前端可演示程度、手機使用情境、與上次「手搖 Wrapped」不重複。協調者依三者設計實作三個單檔 Web App，把各自差異化點子做進功能（冷靜鎖／情境說明書／防浪費試算），並在 README 記錄分工。</p></div></div>
-<div class="step"><div class="num">5</div><div><b>Gitflow 與發布驗證</b>
-<pre>main（穩定版，GitHub Pages 發布）
-└─ develop（整合）
-└─ feature/mvp（主要功能）
-feature/mvp → merge develop → merge main → push 全部遠端分支
-→ 啟用 Pages（main / root）→ curl 驗證 HTTP 200 與標題</pre>
-<p class="muted">每個專案獨立 repo，外加本 Hub 總覽 repo；四個 repo 都保留 main/develop/feature 分支在遠端。</p></div></div></div>
-<div class="card"><h2>分工一覽</h2><table><tr><th>專案</th><th>主導設計</th><th>交叉評選</th><th>實作/整合</th></tr>
-<tr><td>防詐冷靜鎖</td><td>Claude</td><td>Codex、Antigravity</td><td>Muse 協調者</td></tr>
-<tr><td>毛孩使用說明書</td><td>Codex</td><td>Claude、Antigravity</td><td>Muse 協調者</td></tr>
-<tr><td>小家庭分購</td><td>Antigravity</td><td>Claude、Codex</td><td>Muse 協調者</td></tr></table>
-<p><a href="index.html">← 回 Hub 首頁挑專案</a></p></div>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三個 AI 怎麼協作｜指揮方法圖解</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#17202b;--muted:#5b6b7d;--line:#e3e9f2;--blue:#2456e6;--claude:#d97757;--codex:#0e9f7a;--anti:#7c5cff}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;background:#eef2f8;color:var(--ink)}
+.wrap{max-width:760px;margin:auto;padding:14px 14px 52px}
+h1{font-size:29px;line-height:1.25;margin:6px 0 8px}
+h2{font-size:20px;margin:4px 0 6px}
+h3{font-size:16px;margin:0 0 5px}
+p{line-height:1.65}
+.sub{color:rgba(255,255,255,.92);margin:0}
+.muted{color:var(--muted);font-size:14px;line-height:1.65}
+.card{background:#fff;border-radius:20px;padding:18px 16px;margin:14px 0;box-shadow:0 4px 18px rgba(23,40,80,.08)}
+.hero{border-radius:24px;padding:22px 18px 14px;color:#fff;background:radial-gradient(circle at 85% 0,rgba(124,92,255,.55),transparent 45%),radial-gradient(circle at 0 100%,rgba(14,159,122,.45),transparent 42%),linear-gradient(140deg,#13294f,#0b1526)}
+.eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.14em;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);padding:5px 10px;border-radius:999px}
+.diagram{width:100%;height:auto;display:block;margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:#f2f5fb;border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:13px;font-weight:700}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
 
-<p class="muted">純前端 MVP：資料只存在你的手機瀏覽器（localStorage），不上傳。2026/12 三個 AI 協作專案之一。</p></div>
-<script></script></body></html>
+/* flow timeline */
+.flow{position:relative;margin-top:16px}
+.flow:before{content:"";position:absolute;left:25px;top:14px;bottom:14px;width:3px;border-radius:3px;background:linear-gradient(#2456e6,#7c5cff,#0e9f7a)}
+.fstep{position:relative;display:flex;gap:14px;padding:10px 0}
+.fnode{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;z-index:1;box-shadow:0 5px 14px rgba(23,40,80,.18)}
+.fbody{flex:1;min-width:0;background:#f7f9fd;border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.fbody p{margin:0;color:var(--muted);font-size:14px}
+.fnum{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--blue)}
+.parallel{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.pmini{border-radius:12px;padding:9px 6px;text-align:center;color:#fff;font-size:13px;font-weight:800;line-height:1.45}
+.pmini small{display:block;font-weight:600;opacity:.92;font-size:11px}
+
+/* terminal cards */
+.term{background:#0d1524;border-radius:16px;overflow:hidden;margin:12px 0;box-shadow:0 6px 18px rgba(10,20,40,.25)}
+.term-head{display:flex;align-items:center;gap:7px;padding:10px 13px;background:#16213a;color:#c9d6f2;font-size:13px;font-weight:700}
+.tdot{width:11px;height:11px;border-radius:50%}
+.term pre{margin:0;padding:14px;color:#dbe7ff;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;white-space:pre-wrap;word-break:break-word}
+.cmd{color:#7ee2b8;font-weight:700}.flag{color:#f7c873}.str{color:#a9c6ff}.cmt{color:#7d8dab}
+
+/* mapping cards */
+.map{display:grid;gap:12px;margin-top:14px}
+.mcard{border:1.5px solid var(--line);border-radius:18px;padding:15px;background:linear-gradient(180deg,#fff,#fbfcfe)}
+.mrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ai-badge{display:inline-flex;align-items:center;gap:8px;color:#fff;font-weight:800;border-radius:999px;padding:7px 13px 7px 9px;font-size:14px}
+.arrow{color:#93a5bd;flex:none}
+.app-name{font-size:18px;font-weight:800}
+.mcard p{margin:9px 0;color:var(--muted);font-size:14px}
+.btn{display:block;text-align:center;text-decoration:none;background:var(--blue);color:#fff;font-weight:800;border-radius:13px;padding:13px;margin-top:10px}
+.btn.ghost{background:#e9eefb;color:var(--blue)}
+
+/* bars */
+.bargroup{margin:16px 0 4px}
+.bargroup h3{margin-bottom:9px}
+.bar-row{display:grid;grid-template-columns:74px 1fr 30px;align-items:center;gap:9px;margin:7px 0;font-size:13px;font-weight:700}
+.track{height:15px;background:#e7edf6;border-radius:999px;overflow:hidden}
+.fill{height:100%;border-radius:999px}
+.score{text-align:right;color:var(--muted)}
+.note{background:#fff7e8;border:1px solid #f3ddae;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.65;color:#6d5518}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:10px 6px;text-align:left;vertical-align:top}
+a{color:var(--blue)}
+.back{display:block;text-align:center;background:#17202b;color:#fff;text-decoration:none;font-weight:800;border-radius:14px;padding:14px;margin-top:14px}
+svg text{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ===== 主視覺：指揮關係圖 ===== -->
+<header class="hero">
+  <span class="eyebrow">2026/12/12 執行紀錄 · 圖解版</span>
+  <h1>三個 AI 怎麼協作</h1>
+  <p class="sub">不是三個 AI 各聊各的——是 Muse 當協調者，發同一份 brief、收斂意見、實作並驗證發布。</p>
+
+  <svg class="diagram" viewBox="0 0 360 318" role="img" aria-label="指揮關係圖：協調者 Muse 在上方指揮 Claude Code、Codex CLI、Antigravity 三個 AI">
+    <defs>
+      <marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#9db8e8"/>
+      </marker>
+      <linearGradient id="museG" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#2f6bff"/><stop offset="1" stop-color="#7c5cff"/>
+      </linearGradient>
+    </defs>
+    <!-- 連接線 -->
+    <path d="M150 96 C110 130, 72 140, 58 176" fill="none" stroke="#9db8e8" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+    <path d="M180 98 L180 176" fill="none" stroke="#9db8e8" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+    <path d="M210 96 C250 130, 288 140, 302 176" fill="none" stroke="#9db8e8" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+    <text x="88" y="128" font-size="10.5" fill="#c9d6f2">同一份 brief</text>
+    <text x="232" y="128" font-size="10.5" fill="#c9d6f2">固定回傳結構</text>
+
+    <!-- 協調者 -->
+    <rect x="102" y="14" width="156" height="82" rx="18" fill="url(#museG)"/>
+    <circle cx="180" cy="40" r="15" fill="rgba(255,255,255,.18)"/>
+    <path d="M171 40 l6 6 l12 -13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="180" y="72" text-anchor="middle" font-size="17" font-weight="800" fill="#fff">Muse 協調者</text>
+    <text x="180" y="88" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,.9)">研究 · 收斂 · 實作 · 發布驗證</text>
+
+    <!-- Claude -->
+    <rect x="6" y="182" width="104" height="118" rx="16" fill="#fff"/>
+    <rect x="6" y="182" width="104" height="8" rx="4" fill="#d97757"/>
+    <path d="M58 204 l16 6 v11 c0 11 -7 18 -16 22 c-9 -4 -16 -11 -16 -22 v-11 z" fill="none" stroke="#d97757" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M51 222 l5 5 l9 -10" fill="none" stroke="#d97757" stroke-width="3" stroke-linecap="round"/>
+    <text x="58" y="264" text-anchor="middle" font-size="14" font-weight="800" fill="#17202b">Claude</text>
+    <text x="58" y="282" text-anchor="middle" font-size="11" fill="#5b6b7d">防詐冷靜鎖</text>
+
+    <!-- Codex -->
+    <rect x="128" y="182" width="104" height="118" rx="16" fill="#fff"/>
+    <rect x="128" y="182" width="104" height="8" rx="4" fill="#0e9f7a"/>
+    <g fill="#0e9f7a">
+      <ellipse cx="180" cy="232" rx="13" ry="10"/>
+      <circle cx="163" cy="218" r="5.5"/><circle cx="175" cy="211" r="5.5"/>
+      <circle cx="188" cy="211" r="5.5"/><circle cx="198" cy="219" r="5.5"/>
+    </g>
+    <text x="180" y="264" text-anchor="middle" font-size="14" font-weight="800" fill="#17202b">Codex</text>
+    <text x="180" y="282" text-anchor="middle" font-size="11" fill="#5b6b7d">毛孩使用說明書</text>
+
+    <!-- Antigravity -->
+    <rect x="250" y="182" width="104" height="118" rx="16" fill="#fff"/>
+    <rect x="250" y="182" width="104" height="8" rx="4" fill="#7c5cff"/>
+    <g fill="none" stroke="#7c5cff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M282 218 h44 l-5 24 h-34 z"/>
+      <path d="M290 218 c0 -10 6 -15 14 -15 c8 0 14 5 14 15"/>
+      <path d="M294 228 v8 M304 228 v8 M314 228 v8"/>
+    </g>
+    <text x="302" y="264" text-anchor="middle" font-size="14" font-weight="800" fill="#17202b">Antigravity</text>
+    <text x="302" y="282" text-anchor="middle" font-size="11" fill="#5b6b7d">小家庭分購</text>
+  </svg>
+</header>
+
+<!-- ===== 流程圖 ===== -->
+<section class="card">
+  <h2>指揮流程圖</h2>
+  <p class="muted" style="margin:0">六個步驟，由上往下就是當晚實際跑的順序。</p>
+  <div class="flow">
+
+    <div class="fstep">
+      <div class="fnode" style="background:#2456e6">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 L21 21"/></svg>
+      </div>
+      <div class="fbody"><span class="fnum">STEP 1</span><h3>趨勢研究 → 整理 brief</h3>
+      <p>Muse 搜尋 Threads／Facebook 社群、Dcard 與新聞市場資料，整理同一份 brief：熱門證據、稀缺理由、限制（純前端、手機優先、繁體中文、無後端、無 API key、資料存 localStorage）。</p></div>
+    </div>
+
+    <div class="fstep">
+      <div class="fnode" style="background:#7c5cff">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.6"/><circle cx="5" cy="19" r="2.6"/><circle cx="19" cy="19" r="2.6"/><path d="M10.5 7 L6.5 16.5 M13.5 7 L17.5 16.5 M7.6 19 h8.8"/></svg>
+      </div>
+      <div class="fbody"><span class="fnum">STEP 2</span><h3>三個 AI 並行提案</h3>
+      <p>同一份 brief 非互動呼叫三者，要求固定回傳結構：(a) 三方向各 3 項核心功能 (b) 最推薦哪個及理由 (c) 一個差異化點子。300 字內、不寫程式碼，先收斂方向。</p>
+        <div class="parallel">
+          <div class="pmini" style="background:#d97757">Claude<small>推防詐</small></div>
+          <div class="pmini" style="background:#0e9f7a">Codex<small>推毛孩</small></div>
+          <div class="pmini" style="background:#7c5cff">Antigravity<small>推分購</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fstep">
+      <div class="fnode" style="background:#e08a00">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 v18 M5 21 h14 M12 6 L5 6 M12 6 L19 6"/><path d="M5 6 L2.5 12 a3.4 3.4 0 0 0 5 0 z M19 6 L16.5 12 a3.4 3.4 0 0 0 5 0 z"/></svg>
+      </div>
+      <div class="fbody"><span class="fnum">STEP 3</span><h3>交叉評選、協調者收斂</h3>
+      <p>三者各推自己主導的方向，代表三方向都有人背書。評選標準：痛點證據強度、純前端可演示程度、手機使用情境、與上次「手搖 Wrapped」不重複。結論：三個都做，讓使用者挑。</p></div>
+    </div>
+
+    <div class="fstep">
+      <div class="fnode" style="background:#0e9f7a">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6 L3 12 l5 6 M16 6 l5 6 -5 6"/></svg>
+      </div>
+      <div class="fbody"><span class="fnum">STEP 4</span><h3>分工實作三個 MVP</h3>
+      <p>協調者依三者設計實作三個單檔 Web App，把差異化點子做進功能：冷靜鎖／情境說明書／防浪費試算，並在各 repo README 記錄分工。</p></div>
+    </div>
+
+    <div class="fstep">
+      <div class="fnode" style="background:#334155">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6 V16.4 M18 10.6 C18 15, 10 14, 8.2 16.8"/></svg>
+      </div>
+      <div class="fbody"><span class="fnum">STEP 5</span><h3>Gitflow 發布</h3>
+      <p>每個專案獨立 repo（外加本 Hub），feature 分支開發 → merge develop → merge main → 全部遠端分支保留，Pages 從 main 發布。分支圖在下方。</p></div>
+    </div>
+
+    <div class="fstep">
+      <div class="fnode" style="background:#1d9e57">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 l5.5 5.5 L20 6.5"/></svg>
+      </div>
+      <div class="fbody"><span class="fnum">STEP 6</span><h3>驗證才算完成</h3>
+      <p>等 Pages 部署完成，curl 驗證每個網址 HTTP 200 且標題正確；JS 通過語法檢查。三個 App 都確認手機打得開才回報。</p></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== 終端機指令圖卡 ===== -->
+<section class="card">
+  <h2>實際怎麼呼叫它們</h2>
+  <p class="muted" style="margin:0">不用開聊天視窗，直接在終端機下指令、跑完收結果，三個可以同時跑。</p>
+
+  <div class="term">
+    <div class="term-head"><span class="tdot" style="background:#d97757"></span><span class="tdot" style="background:#f7c873"></span><span class="tdot" style="background:#3ddc97"></span>Claude Code</div>
+    <pre><span class="cmt"># 非互動模式，丟 brief 收回覆</span>
+<span class="cmd">claude</span> <span class="flag">-p</span> <span class="str">"&lt;brief&gt; 你是 Claude，
+負責防詐 App 設計主導。"</span></pre>
+  </div>
+
+  <div class="term">
+    <div class="term-head"><span class="tdot" style="background:#d97757"></span><span class="tdot" style="background:#f7c873"></span><span class="tdot" style="background:#3ddc97"></span>Codex CLI</div>
+    <pre><span class="cmt"># 第一次少加 flag 失敗，補上後成功</span>
+<span class="cmd">codex exec</span> <span class="flag">--skip-git-repo-check
+  --sandbox read-only</span> <span class="str">"&lt;brief&gt; 你是 Codex，
+負責毛孩 App 設計主導。"</span></pre>
+  </div>
+
+  <div class="term">
+    <div class="term-head"><span class="tdot" style="background:#d97757"></span><span class="tdot" style="background:#f7c873"></span><span class="tdot" style="background:#3ddc97"></span>Antigravity（agy）</div>
+    <pre><span class="cmt"># 同一份 brief，換主導方向</span>
+<span class="cmd">agy</span> <span class="flag">-p</span> <span class="str">"&lt;brief&gt; 你是 Antigravity，
+負責分購 App 設計主導。"</span></pre>
+  </div>
+  <p class="muted">指令形式為當晚實際使用者；brief 全文與三者原始回覆存在本機工作目錄，未公開任何 token 或個人資料。</p>
+</section>
+
+<!-- ===== AI → App 對應 ===== -->
+<section class="card">
+  <h2>誰主導哪個 App</h2>
+  <div class="legend">
+    <span class="chip"><span class="dot" style="background:#d97757"></span>Claude</span>
+    <span class="chip"><span class="dot" style="background:#0e9f7a"></span>Codex</span>
+    <span class="chip"><span class="dot" style="background:#7c5cff"></span>Antigravity</span>
+    <span class="chip"><span class="dot" style="background:#2456e6"></span>Muse 協調者（實作整合）</span>
+  </div>
+
+  <div class="map">
+    <div class="mcard" style="border-top:6px solid #d97757">
+      <div class="mrow">
+        <span class="ai-badge" style="background:#d97757">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"><path d="M12 3 l7 3 v6 c0 4.5 -3 7.5 -7 9 c-4 -1.5 -7 -4.5 -7 -9 V6 z"/></svg>
+          Claude
+        </span>
+        <svg class="arrow" width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8 h20 M16 2 l6 6 -6 6"/></svg>
+        <span class="app-name">防詐冷靜鎖</span>
+      </div>
+      <p>Claude 的差異化點子：「冷靜鎖」——高風險啟用 24 小時倒數＋傳給家人確認，打斷詐團製造的緊迫感。Codex、Antigravity 交叉評選。</p>
+      <a class="btn" href="https://t1ina2003.github.io/261212_ScamShield_TW/">手機開啟測試</a>
+      <a class="btn ghost" href="https://github.com/t1ina2003/261212_ScamShield_TW">看 GitHub Repo</a>
+    </div>
+
+    <div class="mcard" style="border-top:6px solid #0e9f7a">
+      <div class="mrow">
+        <span class="ai-badge" style="background:#0e9f7a">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#fff"><ellipse cx="12" cy="15.5" rx="5" ry="4"/><circle cx="5.5" cy="10.5" r="2.2"/><circle cx="9.5" cy="7.5" r="2.2"/><circle cx="14.5" cy="7.5" r="2.2"/><circle cx="18.5" cy="10.5" r="2.2"/></svg>
+          Codex
+        </span>
+        <svg class="arrow" width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8 h20 M16 2 l6 6 -6 6"/></svg>
+        <span class="app-name">毛孩使用說明書</span>
+      </div>
+      <p>Codex 的差異化點子：「毛孩使用說明書」——預寫拒吃／躲藏／嘔吐等情境指引，保姆不用猜。Claude、Antigravity 交叉評選。</p>
+      <a class="btn" href="https://t1ina2003.github.io/261212_PetHandover_TW/">手機開啟測試</a>
+      <a class="btn ghost" href="https://github.com/t1ina2003/261212_PetHandover_TW">看 GitHub Repo</a>
+    </div>
+
+    <div class="mcard" style="border-top:6px solid #7c5cff">
+      <div class="mrow">
+        <span class="ai-badge" style="background:#7c5cff">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10 h16 l-2 10 H6 z"/><path d="M8 10 c0 -4 2 -6 4 -6 c2 0 4 2 4 6"/></svg>
+          Antigravity
+        </span>
+        <svg class="arrow" width="26" height="16" viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8 h20 M16 2 l6 6 -6 6"/></svg>
+        <span class="app-name">小家庭分購</span>
+      </div>
+      <p>Antigravity 的差異化點子：「食量防浪費拆單」——依效期與消耗量試算過期前吃得完的最佳份數。Claude、Codex 交叉評選。</p>
+      <a class="btn" href="https://t1ina2003.github.io/261212_SplitBuy_TW/">手機開啟測試</a>
+      <a class="btn ghost" href="https://github.com/t1ina2003/261212_SplitBuy_TW">看 GitHub Repo</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== gitflow 分支圖 ===== -->
+<section class="card">
+  <h2>Gitflow 分支圖</h2>
+  <p class="muted" style="margin:0">四個 repo 都是這個走法；本頁的視覺化升級走 <b>feature/visual-orchestration</b>，同樣 merge 回 develop 再進 main。</p>
+
+  <svg class="diagram" viewBox="0 0 360 216" role="img" aria-label="gitflow 分支圖：feature 分支 merge 回 develop，develop 再 merge 到 main 發布 Pages">
+    <defs>
+      <marker id="ah2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+      </marker>
+    </defs>
+    <!-- lane labels -->
+    <text x="8" y="44" font-size="12" font-weight="800" fill="#1d9e57">main</text>
+    <text x="8" y="114" font-size="12" font-weight="800" fill="#2456e6">develop</text>
+    <text x="8" y="184" font-size="12" font-weight="800" fill="#7c5cff">feature</text>
+    <!-- lanes -->
+    <line x1="78" y1="40" x2="340" y2="40" stroke="#1d9e57" stroke-width="3" stroke-linecap="round"/>
+    <line x1="78" y1="110" x2="340" y2="110" stroke="#2456e6" stroke-width="3" stroke-linecap="round"/>
+    <line x1="150" y1="180" x2="262" y2="180" stroke="#7c5cff" stroke-width="3" stroke-linecap="round"/>
+    <!-- branch / merge curves -->
+    <path d="M120 110 C140 110, 138 180, 158 180" fill="none" stroke="#7c5cff" stroke-width="2.5"/>
+    <path d="M254 180 C272 180, 268 110, 288 110" fill="none" stroke="#7c5cff" stroke-width="2.5" marker-end="url(#ah2)"/>
+    <path d="M306 110 C322 110, 318 40, 334 40" fill="none" stroke="#2456e6" stroke-width="2.5" marker-end="url(#ah2)"/>
+    <!-- commits -->
+    <g stroke="#fff" stroke-width="2">
+      <circle cx="92" cy="40" r="7" fill="#1d9e57"/>
+      <circle cx="92" cy="110" r="7" fill="#2456e6"/>
+      <circle cx="120" cy="110" r="7" fill="#2456e6"/>
+      <circle cx="185" cy="180" r="7" fill="#7c5cff"/>
+      <circle cx="222" cy="180" r="7" fill="#7c5cff"/>
+      <circle cx="288" cy="110" r="8" fill="#2456e6"/>
+      <circle cx="334" cy="40" r="8" fill="#1d9e57"/>
+    </g>
+    <!-- annotations -->
+    <text x="150" y="205" font-size="10.5" fill="#5b6b7d">feature/mvp 開發</text>
+    <text x="240" y="140" font-size="10.5" fill="#5b6b7d">merge 回 develop</text>
+    <text x="252" y="72" font-size="10.5" fill="#5b6b7d">merge 到 main</text>
+    <text x="286" y="24" font-size="10.5" font-weight="700" fill="#1d9e57">Pages 發布</text>
+    <text x="78" y="24" font-size="10.5" fill="#5b6b7d">穩定版</text>
+    <text x="78" y="94" font-size="10.5" fill="#5b6b7d">整合</text>
+  </svg>
+  <p class="muted">遠端保留 main／develop／feature 全部分支，隨時可以回頭看每個功能的開發過程。</p>
+</section>
+
+<!-- ===== 比較長條圖 ===== -->
+<section class="card">
+  <h2>三個 App 怎麼挑（圖表版）</h2>
+
+  <div class="bargroup"><h3>痛點急迫度</h3>
+    <div class="bar-row"><span>防詐</span><div class="track"><div class="fill" style="width:100%;background:#d97757"></div></div><span class="score">5/5</span></div>
+    <div class="bar-row"><span>毛孩</span><div class="track"><div class="fill" style="width:60%;background:#0e9f7a"></div></div><span class="score">3/5</span></div>
+    <div class="bar-row"><span>分購</span><div class="track"><div class="fill" style="width:60%;background:#7c5cff"></div></div><span class="score">3/5</span></div>
+  </div>
+
+  <div class="bargroup"><h3>使用頻率</h3>
+    <div class="bar-row"><span>防詐</span><div class="track"><div class="fill" style="width:40%;background:#d97757"></div></div><span class="score">2/5</span></div>
+    <div class="bar-row"><span>毛孩</span><div class="track"><div class="fill" style="width:40%;background:#0e9f7a"></div></div><span class="score">2/5</span></div>
+    <div class="bar-row"><span>分購</span><div class="track"><div class="fill" style="width:100%;background:#7c5cff"></div></div><span class="score">5/5</span></div>
+  </div>
+
+  <div class="bargroup"><h3>擴散力</h3>
+    <div class="bar-row"><span>防詐</span><div class="track"><div class="fill" style="width:80%;background:#d97757"></div></div><span class="score">4/5</span></div>
+    <div class="bar-row"><span>毛孩</span><div class="track"><div class="fill" style="width:60%;background:#0e9f7a"></div></div><span class="score">3/5</span></div>
+    <div class="bar-row"><span>分購</span><div class="track"><div class="fill" style="width:100%;background:#7c5cff"></div></div><span class="score">5/5</span></div>
+  </div>
+
+  <div class="bargroup"><h3>變現直觀度</h3>
+    <div class="bar-row"><span>防詐</span><div class="track"><div class="fill" style="width:60%;background:#d97757"></div></div><span class="score">3/5</span></div>
+    <div class="bar-row"><span>毛孩</span><div class="track"><div class="fill" style="width:80%;background:#0e9f7a"></div></div><span class="score">4/5</span></div>
+    <div class="bar-row"><span>分購</span><div class="track"><div class="fill" style="width:100%;background:#7c5cff"></div></div><span class="score">5/5</span></div>
+  </div>
+
+  <p class="note">分數是協調者的主觀評分，整理自三個 AI 交叉評選的理由（防詐痛點最痛但事件型低頻；分購每週採買、靠 LINE 群天然擴散；毛孩低頻但飼主付費意願高），只供挑選參考，不是市場數據。</p>
+</section>
+
+<!-- ===== 分工表 ===== -->
+<section class="card">
+  <h2>分工一覽</h2>
+  <table>
+    <tr><th>專案</th><th>主導設計</th><th>交叉評選</th><th>實作／整合</th></tr>
+    <tr><td><span class="dot" style="display:inline-block;background:#d97757;margin-right:6px"></span>防詐冷靜鎖</td><td>Claude</td><td>Codex、Antigravity</td><td>Muse 協調者</td></tr>
+    <tr><td><span class="dot" style="display:inline-block;background:#0e9f7a;margin-right:6px"></span>毛孩使用說明書</td><td>Codex</td><td>Claude、Antigravity</td><td>Muse 協調者</td></tr>
+    <tr><td><span class="dot" style="display:inline-block;background:#7c5cff;margin-right:6px"></span>小家庭分購</td><td>Antigravity</td><td>Claude、Codex</td><td>Muse 協調者</td></tr>
+  </table>
+  <a class="back" href="index.html">← 回 Hub 首頁挑專案</a>
+</section>
+
+<p class="muted">純前端展示頁：所有圖都是 inline SVG／CSS，沒有外連圖片。2026/12 三個 AI 協作專案之一。</p>
+</div>
+</body>
+</html>
