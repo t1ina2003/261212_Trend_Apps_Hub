@@ -368,5 +368,40 @@ svg text{font-family:-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif
 
 <p class="muted">純前端展示頁：所有圖都是 inline SVG／CSS，沒有外連圖片。2026/12 三個 AI 協作專案之一。</p>
 </div>
+
+<section class="card">
+  <h2>第二輪：換題重跑（2026/12/12）</h2>
+  <p class="muted">使用者覺得第一輪「都還好」，第二輪 brief 明寫：更吸睛、更想點開、更想分享，不要有用但無聊。流程相同，選題標準升級。</p>
+  <svg viewBox="0 0 700 230" style="width:100%" role="img" aria-label="第二輪指揮關係圖">
+    <rect x="245" y="8" width="210" height="52" rx="16" fill="#17202b"/>
+    <text x="350" y="32" text-anchor="middle" fill="#fff" font-weight="900" font-size="17">Muse 協調者</text>
+    <text x="350" y="52" text-anchor="middle" fill="#cbd5e1" font-size="12">研究 · 收斂 · 實作 · 發布</text>
+    <g stroke="#94a3b8" stroke-width="3" stroke-dasharray="7 6" fill="none">
+      <path d="M300 60 C220 95 150 105 118 128"/><path d="M350 60 L350 128"/><path d="M400 60 C480 95 550 105 582 128"/>
+    </g>
+    <g font-weight="900" text-anchor="middle">
+      <rect x="18" y="130" width="200" height="86" rx="18" fill="#d97706"/>
+      <text x="118" y="160" fill="#fff" font-size="18">Claude</text>
+      <text x="118" y="184" fill="#ffedd5" font-size="14">抽屜鑑價所</text>
+      <text x="118" y="204" fill="#ffedd5" font-size="12">二手復古估價</text>
+      <rect x="250" y="130" width="200" height="86" rx="18" fill="#0284c7"/>
+      <text x="350" y="160" fill="#fff" font-size="18">Codex</text>
+      <text x="350" y="184" fill="#e0f2fe" font-size="14">一人冒險扭蛋</text>
+      <text x="350" y="204" fill="#e0f2fe" font-size="12">獨旅任務集章</text>
+      <rect x="482" y="130" width="200" height="86" rx="18" fill="#7c3aed"/>
+      <text x="582" y="160" fill="#fff" font-size="18">Antigravity</text>
+      <text x="582" y="184" fill="#ede9fe" font-size="14">神席戰情室</text>
+      <text x="582" y="204" fill="#ede9fe" font-size="12">演唱會搶票戰</text>
+    </g>
+  </svg>
+  <table>
+    <tr><th>AI</th><th>實際提案</th><th>採納結果</th></tr>
+    <tr><td>Claude</td><td>主推二手復古「抽屜鑑價所」；次推演唱會座位戰報、交友見面劇本</td><td>鑑價所成案，座位戰報併入神席戰情室</td></tr>
+    <tr><td>Codex</td><td>主推演唱會「神席鑑定所」；次推交友任務卡、獨旅扭蛋</td><td>因與 Antigravity 同推演唱會，改主導獨旅扭蛋</td></tr>
+    <tr><td>Antigravity</td><td>主推演唱會「神席戰情室」；次推難訂餐廳沙盤、二手估價機</td><td>戰情室成案，估價機點子併入鑑價所</td></tr>
+  </table>
+  <p class="muted">呼叫方式與第一輪相同（非互動指令、同一份 brief、固定回傳結構）。第二輪三個 repo：261212_R2_SeatWar_TW、261212_R2_DrawerVault_TW、261212_R2_SoloQuest_TW，各走 feature/mvp → develop → main 並發布 Pages。</p>
+  <a class="btn" href="index.html">回 Hub 看第二輪三題</a>
+</section>
 </body>
 </html>
